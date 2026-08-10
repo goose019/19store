@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>19store — İdarəetmə Sistemi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#F7F5F2;color:#1a1a1a}
+button,input,select{font:inherit}.header{background:#1C1C1E;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;padding:16px 0}.logo{width:32px;height:32px;background:#C9A96E;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.brand-title{color:#fff;font-weight:700;font-size:16px}.brand-sub{color:#888;font-size:11px}.date{color:#C9A96E;font-size:13px;font-weight:600}
+.tabs{background:#fff;border-bottom:1px solid #E8E4DF;padding:0 24px;display:flex;gap:4px;overflow:auto}.tab{padding:14px 20px;border:0;background:none;cursor:pointer;font-size:14px;color:#666;border-bottom:2px solid transparent;white-space:nowrap}.tab.active{font-weight:700;color:#C9A96E;border-bottom-color:#C9A96E}
+.main{padding:24px;max-width:1100px;margin:auto}.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px}.card{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.stat{border-top:3px solid}.icon{font-size:22px;margin-bottom:6px}.value{font-size:26px;font-weight:800}.muted{font-size:13px;color:#888;margin-top:2px}.tiny{font-size:11px;color:#aaa;margin-top:4px}
+.warning{background:#FFF5F5;border:1px solid #FECACA;border-radius:12px;padding:16px 20px;margin-bottom:24px}.warning-title{font-weight:700;color:#C0392B;margin-bottom:10px;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;border:1px solid #FECACA;border-radius:8px;padding:6px 12px;font-size:13px}
+.section-title{font-weight:700;font-size:15px;margin-bottom:16px;color:#1C1C1E}.empty{color:#aaa;font-size:14px;text-align:center;padding:30px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;padding:8px 10px;color:#888;font-weight:600;font-size:12px;border-bottom:2px solid #F0EDE8}td{padding:10px;border-bottom:1px solid #F7F5F2}.badge{background:#F0EDE8;border-radius:6px;padding:2px 8px;font-size:12px}.gold{color:#C9A96E;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.stack{display:flex;flex-direction:column;gap:14px}
+label{font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;display:block}.input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #E8E4DF;font-size:14px;background:#FAFAF8;outline:none;margin-top:4px}
+.btn{background:#1C1C1E;color:#C9A96E;border:0;border-radius:10px;padding:12px 24px;cursor:pointer;font-weight:700;font-size:14px}.btn.secondary{background:#F0EDE8;color:#666}
+.sale-total{background:#F7F5F2;border-radius:10px;padding:14px;font-size:14px}.sale-total .big{font-weight:800;font-size:22px;color:#C9A96E}
+.scroll{max-height:420px;overflow-y:auto}.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}.toolbar-right{display:flex;gap:8px}.toolbar .input{margin:0;width:160px;font-size:13px}.toolbar select{width:140px}
+.row-actions{display:flex;gap:6px}.edit{background:#EBF5FB;color:#2980B9;border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px}.delete{background:#FDEDEC;color:#E74C3C;border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px}
+.low{background:#FFF0F0;color:#E74C3C;border-radius:6px;padding:3px 10px;font-weight:700;font-size:13px}.ok{background:#F0FFF4;color:#27AE60;border-radius:6px;padding:3px 10px;font-weight:700;font-size:13px}
+.progress-bg{background:#F0EDE8;border-radius:50px;height:8px;overflow:hidden}.progress{background:linear-gradient(90deg,#C9A96E,#E8C98A);height:100%;border-radius:50px}
+.report-row{margin-bottom:16px}.report-head{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.report-left{display:flex;align-items:center;gap:10px}.rank{color:#C9A96E;font-weight:700;font-size:12px;width:20px}.report-right{display:flex;gap:16px;color:#888;font-size:13px}
+.alert{position:fixed;top:20px;right:20px;z-index:999;color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:500;box-shadow:0 4px 20px rgba(0,0,0,.2);animation:slideIn .3s ease}.success{background:#27AE60}.error{background:#C0392B}
+@keyframes slideIn{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+@media(max-width:700px){.header{padding:0 14px}.date{font-size:11px}.tabs{padding:0 8px}.tab{padding:13px 12px}.main{padding:14px}.two,.three{grid-template-columns:1fr}.card{padding:17px}.toolbar-right{width:100%}.toolbar .input,.toolbar select{width:100%}.toolbar-right>*{flex:1}.header .brand-sub{display:none}.report-head{gap:8px}.report-right{gap:8px;white-space:nowrap}table{min-width:720px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1C1C1E"></head>
+<body><noscript><div style="padding:20px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bu tətbiq üçün JavaScript lazımdır. Faylı Safari-də açın.</div></noscript>
+<div id="app"><div style="padding:40px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif"><h2>19store</h2><p>Yüklənir…</p></div></div>
+<script>
+const CATEGORIES=["Köynək","Şalvar","Palto","Pencək","Etek","Yubka","Ayaqqabı","Aksesuar"];
+const SIZES=["XS","S","M","L","XL","XXL"];
+const initialProducts=[
+{id:1,name:"Ağ Kətan Köynək",category:"Köynək",price:45,size:"M",stock:12,sku:"KOY-001"},
+{id:2,name:"Qara Slim Şalvar",category:"Şalvar",price:65,size:"L",stock:8,sku:"SAL-001"},
+{id:3,name:"Bej Palto",category:"Palto",price:180,size:"M",stock:4,sku:"PAL-001"},
+{id:4,name:"Göy Klassik Pencək",category:"Pencək",price:120,size:"XL",stock:6,sku:"PEN-001"},
+{id:5,name:"Çiçəkli Etek",category:"Etek",price:55,size:"S",stock:15,sku:"ETE-001"}
+];
+const today=()=>new Date().toISOString().split("T")[0];
+function load(key, fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function store(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+let products=load("19store_products",initialProducts);
+let sales=load("19store_sales",[]);
+let tab="dashboard",editId=null,filterCat="Hamısı",searchQ="";
+let saleForm={productId:"",qty:1,date:today()};
+let productForm={name:"",category:"Köynək",price:"",size:"M",stock:"",sku:""};
+let alertTimer=null;
+
+function save(){store("19store_products",products);store("19store_sales",sales)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function money(n){return Number(n).toFixed(2)+" ₼"}
+function showAlert(msg,type="success"){clearTimeout(alertTimer);document.querySelector(".alert")?.remove();const d=document.createElement("div");d.className="alert "+type;d.textContent=msg;document.body.appendChild(d);alertTimer=setTimeout(()=>d.remove(),3000)}
+function product(id){return products.find(p=>p.id===Number(id))}
+function revenue(list=sales){return list.reduce((sum,s)=>{let p=product(s.productId);return sum+(p?p.price*s.qty:0)},0)}
+function render(){document.getElementById('static-fallback')?.remove();
+ const ts=today(), todaySales=sales.filter(s=>s.date===ts), todayRevenue=revenue(todaySales), totalRevenue=revenue();
+ const low=products.filter(p=>p.stock<=5), totalItems=products.reduce((s,p)=>s+p.stock,0);
+ const tabs=[["dashboard","📊 İcmal"],["satis","🛍️ Satış"],["anbar","📦 Anbar"],["hesabat","📈 Hesabat"]];
+ document.getElementById("app").innerHTML=`
+ <header class="header"><div class="brand"><div class="logo">👗</div><div><div class="brand-title">19store</div><div class="brand-sub">İdarəetmə Sistemi</div></div></div><div class="date">${new Date().toLocaleDateString("az-AZ",{day:"numeric",month:"long",year:"numeric"})}</div></header>
+ <nav class="tabs">${tabs.map(([id,label])=>`<button class="tab ${tab===id?"active":""}" onclick="setTab('${id}')">${label}</button>`).join("")}</nav>
+ <main class="main">${tab==="dashboard"?dashboard(todaySales,todayRevenue,totalRevenue,low,totalItems):tab==="satis"?salesPage():tab==="anbar"?warehouse():report()}</main>`;
+}
+function dashboard(todaySales,todayRevenue,totalRevenue,low,totalItems){
+ return `<div class="grid4">
+ ${[
+ ["Bu günün gəliri",money(todayRevenue),todaySales.length+" satış","#C9A96E","💰"],
+ ["Ümumi gəlir",money(totalRevenue),sales.length+" satış","#2ECC71","📈"],
+ ["Anbar məhsulları",totalItems,products.length+" növ məhsul","#3498DB","📦"],
+ ["Az stok xəbərdarlığı",low.length,"≤5 ədəd qalan",low.length?"#E74C3C":"#2ECC71","⚠️"]
+ ].map(x=>`<div class="card stat" style="border-top-color:${x[3]}"><div class="icon">${x[4]}</div><div class="value" style="color:${x[3]}">${x[1]}</div><div class="muted">${x[0]}</div><div class="tiny">${x[2]}</div></div>`).join("")}</div>
+ ${low.length?`<div class="warning"><div class="warning-title">⚠️ Stok Xəbərdarlığı</div><div class="chips">${low.map(p=>`<div class="chip"><strong>${esc(p.name)}</strong> — <span style="color:#E74C3C;font-weight:700">${p.stock} ədəd</span></div>`).join("")}</div></div>`:""}
+ <div class="card"><div class="section-title">📋 Bu günün satışları</div>${todaySales.length?`<div style="overflow-x:auto"><table><thead><tr>${["Məhsul","Kateqoriya","Miqdar","Məbləğ","Saat"].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${todaySales.map(s=>{let p=product(s.productId);return p?`<tr><td><strong>${esc(p.name)}</strong></td><td><span class="badge">${esc(p.category)}</span></td><td>${s.qty} ədəd</td><td class="gold">${money(p.price*s.qty)}</td><td style="color:#aaa;font-size:12px">${new Date(s.id).toLocaleTimeString("az-AZ",{hour:"2-digit",minute:"2-digit"})}</td></tr>`:""}).join("")}</tbody></table></div>`:`<div class="empty">Bu gün hələ satış yoxdur</div>`}</div>`;
+}
+function salesPage(){
+ return `<div class="two"><div class="card"><div class="section-title">🛍️ Yeni Satış Qeydiyyatı</div><div class="stack">
+ <div><label>Məhsul Seçin</label><select class="input" onchange="saleForm.productId=this.value;render()"><option value="">-- Məhsul seçin --</option>${products.map(p=>`<option value="${p.id}" ${saleForm.productId==p.id?"selected":""}>${esc(p.name)} (${p.size}) — Stok: ${p.stock} | ${p.price} ₼</option>`).join("")}</select></div>
+ <div><label>Miqdar</label><input class="input" type="number" min="1" value="${saleForm.qty}" onchange="saleForm.qty=+this.value;render()"></div>
+ <div><label>Tarix</label><input class="input" type="date" value="${saleForm.date}" onchange="saleForm.date=this.value"></div>
+ ${saleForm.productId&&product(saleForm.productId)?(()=>{let p=product(saleForm.productId);return `<div class="sale-total"><div style="color:#888;margin-bottom:4px">Satış məbləği:</div><div class="big">${money(p.price*saleForm.qty)}</div><div style="color:#aaa;font-size:12px;margin-top:4px">Qalan stok: ${p.stock} → ${p.stock-saleForm.qty}</div></div>`})():""}
+ <button class="btn" onclick="handleSale()">Satışı Qeydə Al</button></div></div>
+ <div class="card"><div class="section-title">📜 Son Satışlar</div><div class="scroll">${sales.length?sales.slice(0,20).map(s=>{let p=product(s.productId);return p?`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #F7F5F2"><div><div style="font-weight:600;font-size:14px">${esc(p.name)}</div><div style="color:#aaa;font-size:12px">${s.qty} ədəd • ${s.date}</div></div><div class="gold">${money(p.price*s.qty)}</div></div>`:""}).join(""):`<div class="empty">Hələ satış yoxdur</div>`}</div></div></div>`;
+}
+function warehouse(){
+ const fp=products.filter(p=>(filterCat==="Hamısı"||p.category===filterCat)&&(p.name.toLowerCase().includes(searchQ.toLowerCase())||p.sku.toLowerCase().includes(searchQ.toLowerCase())));
+ return `<div class="card" style="margin-bottom:24px"><div class="section-title">${editId!==null?"✏️ Məhsulu Redaktə Et":"➕ Yeni Məhsul Əlavə Et"}</div><div class="three">
+ ${[["Məhsul adı","name","text"],["SKU Kodu","sku","text"],["Qiymət (₼)","price","number"],["Stok miqdarı","stock","number"]].map(([l,f,t])=>`<div><label>${l}</label><input class="input" type="${t}" value="${esc(productForm[f])}" oninput="productForm.${f}=this.value"></div>`).join("")}
+ <div><label>Kateqoriya</label><select class="input" onchange="productForm.category=this.value">${CATEGORIES.map(c=>`<option ${productForm.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
+ <div><label>Ölçü</label><select class="input" onchange="productForm.size=this.value">${SIZES.map(s=>`<option ${productForm.size===s?"selected":""}>${s}</option>`).join("")}</select></div></div>
+ <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" onclick="saveProduct()">${editId!==null?"Yadda Saxla":"Məhsul Əlavə Et"}</button>${editId!==null?`<button class="btn secondary" onclick="cancelEdit()">Ləğv Et</button>`:""}</div></div>
+ <div class="card"><div class="toolbar"><div class="section-title" style="margin:0">📦 Anbar Siyahısı</div><div class="toolbar-right"><input class="input" placeholder="Axtar..." value="${esc(searchQ)}" oninput="searchQ=this.value;render()"><select class="input" onchange="filterCat=this.value;render()"><option>Hamısı</option>${CATEGORIES.map(c=>`<option ${filterCat===c?"selected":""}>${c}</option>`).join("")}</select></div></div>
+ <div style="overflow-x:auto"><table><thead><tr>${["SKU","Məhsul","Kateqoriya","Ölçü","Qiymət","Stok","Əməliyyat"].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${fp.map(p=>`<tr><td style="color:#aaa;font-size:12px">${esc(p.sku)}</td><td><strong>${esc(p.name)}</strong></td><td><span class="badge">${esc(p.category)}</span></td><td>${p.size}</td><td class="gold">${p.price} ₼</td><td><span class="${p.stock<=5?"low":"ok"}">${p.stock} ədəd</span></td><td><div class="row-actions"><button class="edit" onclick="startEdit(${p.id})">Redaktə</button><button class="delete" onclick="deleteProduct(${p.id})">Sil</button></div></td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function report(){
+ const sb=products.map(p=>({...p,totalSold:sales.filter(s=>s.productId===p.id).reduce((a,s)=>a+s.qty,0),rev:sales.filter(s=>s.productId===p.id).reduce((a,s)=>a+s.qty*p.price,0)})).sort((a,b)=>b.totalSold-a.totalSold), max=sb[0]?.totalSold||1;
+ return `<div style="display:flex;flex-direction:column;gap:24px"><div class="card"><div class="section-title">📈 Məhsul Performansı</div>${sb.filter(p=>p.totalSold>0).length?sb.filter(p=>p.totalSold>0).map((p,i)=>`<div class="report-row"><div class="report-head"><div class="report-left"><span class="rank">#${i+1}</span><span style="font-weight:600">${esc(p.name)}</span><span class="badge">${p.size}</span></div><div class="report-right"><span><strong style="color:#1C1C1E">${p.totalSold}</strong> satış</span><span class="gold">${money(p.rev)}</span></div></div><div class="progress-bg"><div class="progress" style="width:${p.totalSold/max*100}%"></div></div></div>`).join(""):`<div class="empty">Hələ satış məlumatı yoxdur</div>`}</div>
+ <div class="two"><div class="card"><div class="section-title">🏷️ Kateqoriya Üzrə Satışlar</div>${CATEGORIES.map(cat=>{let cs=sales.filter(s=>product(s.productId)?.category===cat),rev=revenue(cs);return cs.length?`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F7F5F2;font-size:14px"><span>${cat}</span><div style="display:flex;gap:16px"><span style="color:#888">${cs.reduce((a,s)=>a+s.qty,0)} ədəd</span><span class="gold">${money(rev)}</span></div></div>`:""}).join("")}</div>
+ <div class="card"><div class="section-title">💹 Maliyyə Xülasəsi</div>${[
+ ["Ümumi Gəlir",money(revenue()),"#27AE60"],["Bu Günün Gəliri",money(revenue(sales.filter(s=>s.date===today()))),"#C9A96E"],["Ümumi Satışlar",sales.length+" əməliyyat","#3498DB"],["Satılan Məhsullar",sales.reduce((a,s)=>a+s.qty,0)+" ədəd","#9B59B6"],["Anbar Dəyəri",money(products.reduce((a,p)=>a+p.price*p.stock,0)),"#E67E22"]
+ ].map(x=>`<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F7F5F2;font-size:14px"><span style="color:#666">${x[0]}</span><span style="font-weight:700;color:${x[2]}">${x[1]}</span></div>`).join("")}</div></div></div>`;
+}
+function setTab(t){tab=t;render()}
+function handleSale(){if(!saleForm.productId)return showAlert("Məhsul seçin!","error");let p=product(saleForm.productId);if(!p)return;if(p.stock<saleForm.qty)return showAlert("Stokda kifayət qədər məhsul yoxdur!","error");sales.unshift({id:Date.now(),productId:p.id,qty:Number(saleForm.qty),date:saleForm.date});p.stock-=Number(saleForm.qty);saleForm={productId:"",qty:1,date:today()};save();render();showAlert(p.name+" — "+saleForm.qty+" ədəd satıldı ✓")}
+function saveProduct(){if(!productForm.name||!productForm.price||!productForm.stock||!productForm.sku)return showAlert("Bütün xanaları doldurun!","error");if(editId!==null){let p=product(editId);Object.assign(p,{...productForm,price:+productForm.price,stock:+productForm.stock});showAlert("Məhsul yeniləndi ✓");editId=null}else{products.push({id:Date.now(),...productForm,price:+productForm.price,stock:+productForm.stock});showAlert("Məhsul əlavə edildi ✓")}productForm={name:"",category:"Köynək",price:"",size:"M",stock:"",sku:""};save();render()}
+function startEdit(id){let p=product(id);editId=id;productForm={name:p.name,category:p.category,price:p.price,size:p.size,stock:p.stock,sku:p.sku};tab="anbar";render()}
+function cancelEdit(){editId=null;productForm={name:"",category:"Köynək",price:"",size:"M",stock:"",sku:""};render()}
+function deleteProduct(id){products=products.filter(p=>p.id!==id);save();render();showAlert("Məhsul silindi","error")}
+try{render()}catch(e){document.getElementById("app").innerHTML='<div style="padding:30px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif"><h2>19store</h2><p>Proqramı yükləmək mümkün olmadı.</p><pre style="white-space:pre-wrap;color:#b00">'+String(e&&e.stack||e)+'</pre></div>'}
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script></body>
+</html>
